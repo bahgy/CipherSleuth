@@ -1,0 +1,171 @@
+# Bounded logs everywhere: the default json-file driver grows without limit,
+# and web's access log is the highest-volume stream in the stack.
+#
+# Every service also carries a `cpus` ceiling. The long-running ones sum to
+# 5 cores, so the stack cannot take more than half of a 10-core host even
+# when web, worker and Postgres all peak at once -- analyzers are CPU-bound
+# and would otherwise starve everything else sharing the machine. These are
+# ceilings, not reservations: on a smaller host the services simply never
+# reach them. initdb is excluded from the sum -- it runs to completion before
+# web/worker/cron start (service_completed_successfully), so it never overlaps.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  web:
+    image: ghcr.io/zeecka/aperisolve:latest
+    #build: .
+    container_name: aperisolve-web
+    restart: always
+    mem_limit: 2g
+    cpus: 1.5
+    logging: *default-logging
+    ports:
+      - "${WEB_APP_PORT:-5000}:5000"
+    volumes:
+      - apresults:/app/aperisolve/results
+      # Images archived by the removal flow must survive redeploys.
+      - apremoved:/app/aperisolve/removed_images
+    depends_on:
+      postgres:
+        condition: service_healthy
+      initdb:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      worker:
+        condition: service_started
+    env_file:
+      - .env
+    healthcheck:
+      # Read-only probe: urlopen raises (non-zero exit) on connection failure
+      # or HTTP >= 400. curl is not installed in the image.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/', timeout=10)"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+
+  worker:
+    image: ghcr.io/zeecka/aperisolve:latest
+    #build: .
+    container_name: aperisolve-worker
+    restart: always
+    command: rq worker default --url redis://redis:6379/0
+    # Analyzers (binwalk, foremost, ...) process untrusted input; cap the
+    # blast radius of a decompression bomb or runaway tool.
+    mem_limit: 2g
+    cpus: 2
+    # Analyzer tools spawn helpers of their own (jpseek runs under `expect`,
+    # carvers shell out to `file`). When the intermediate process exits first,
+    # those grandchildren reparent to PID 1 -- which is `rq`, and `rq` only
+    # reaps its own work horse. Without an init they accumulate as zombies
+    # until the host's process table starves dockerd's exec path, which breaks
+    # health checks and hangs `compose down` mid-deploy. tini reaps them.
+    init: true
+    logging: *default-logging
+    volumes:
+      - apresults:/app/aperisolve/results
+    depends_on:
+      postgres:
+        condition: service_healthy
+      initdb:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+
+  cron:
+    image: ghcr.io/zeecka/aperisolve:latest
+    #build: .
+    container_name: aperisolve-cron
+    restart: always
+    cpus: 0.25
+    logging: *default-logging
+    command: rq cron aperisolve.cron --url redis://redis:6379/0
+    volumes:
+      - apresults:/app/aperisolve/results
+    depends_on:
+      postgres:
+        condition: service_healthy
+      initdb:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+
+  initdb:
+    image: ghcr.io/zeecka/aperisolve:latest
+    #build: .
+    container_name: aperisolve-initdb
+    cpus: 1
+    logging: *default-logging
+    command: python -m aperisolve.utils.init_db
+    volumes:
+      - apresults:/app/aperisolve/results
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    restart: "no"
+
+  postgres:
+    image: postgres:18
+    container_name: postgres
+    restart: always
+    mem_limit: 1g
+    cpus: 0.5
+    logging: *default-logging
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aperiuser -d aperisolve"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    env_file:
+      - .env
+
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    mem_limit: 512m
+    cpus: 0.5
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    env_file:
+      - .env
+
+  rqdashboard:
+    # Third-party image: pinned, and given only the one variable it needs —
+    # never the full .env (which carries the Postgres password and DSNs).
+    image: eoranged/rq-dashboard:v0.6.3
+    container_name: rq-dashboard
+    restart: always
+    mem_limit: 256m
+    cpus: 0.25
+    logging: *default-logging
+    ports:
+      # Loopback only: RQ Dashboard has no auth and lets anyone requeue or
+      # delete jobs. Reach it over SSH tunnelling.
+      - "127.0.0.1:9181:9181"
+    depends_on:
+      - redis
+    environment:
+      RQ_DASHBOARD_REDIS_URL: ${RQ_DASHBOARD_REDIS_URL:-redis://redis:6379/0}
+
+volumes:
+  apresults:
+  apremoved:
+  pgdata:

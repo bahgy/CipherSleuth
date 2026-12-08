@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block meta %}
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block body_content %}
+<section id="result" class="results-section">
+  <div id="result-infos" class="mb-4"></div>
+  <div id="result-analyzers" class="mb-4" aria-live="polite"></div>
+  {% include 'partials/promo.html' %}
+  <div id="result-removal" class="mb-4"></div>
+</section>
+{% endblock %}
+{% block footer_content %}
+<script>
+  pollStatus("{{ hash_val }}");
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{#- Deployment-local promo banner. Rendered only when site_content is mounted
+    (hosted deployment); the directory is excluded from the public image, so
+    self-hosted instances show nothing. Content is a centered tagline followed
+    by a row of link "buttons" — styled in aperisolve.css (.promo-banner). -#}
+{%- if promo_html %}
+<aside class="promo-banner card p-4 mb-4">
+  {{ promo_html | safe }}
+</aside>
+{%- endif %}

@@ -1,0 +1,415 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-07-30 12:19+0000\n"
+"PO-Revision-Date: 2026-07-05 13:23+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: aperisolve/app.py:184
+msgid "Image size exceeded"
+msgstr "Tamaño de imagen excedido"
+
+#: aperisolve/app.py:189
+msgid "Resource not found"
+msgstr "Recurso no encontrado"
+
+#: aperisolve/app.py:194
+msgid "Too many requests, please slow down."
+msgstr "Demasiadas solicitudes, por favor reduzca el ritmo."
+
+#: aperisolve/app.py:367 aperisolve/app.py:374
+msgid "No image provided"
+msgstr "No se proporcionó ninguna imagen"
+
+#: aperisolve/app.py:379
+msgid "Unsupported file type"
+msgstr "Tipo de archivo no compatible"
+
+#: aperisolve/app.py:482 aperisolve/app.py:490
+msgid "Results not ready yet..."
+msgstr "Los resultados aún no están listos..."
+
+#: aperisolve/app.py:612
+#, python-format
+msgid "Image must be at least %(min)d seconds old. Current age: %(age)ds"
+msgstr ""
+"La imagen debe tener al menos %(min)d segundos. Antigüedad actual: "
+"%(age)ds"
+
+#: aperisolve/app.py:628
+msgid "Image uploaded from multiple IP addresses. Removal is not allowed."
+msgstr "Imagen subida desde varias direcciones IP. No se permite la eliminación."
+
+#: aperisolve/app.py:644
+msgid "Failed to remove image"
+msgstr "Error al eliminar la imagen"
+
+#: aperisolve/app.py:655
+msgid "No password to remove"
+msgstr "No hay contraseña que eliminar"
+
+#: aperisolve/app.py:663
+#, python-format
+msgid "Submission must be at least %(min)d seconds old. Current age: %(age)ds"
+msgstr "El envío debe tener al menos %(min)d segundos. Antigüedad actual: %(age)ds"
+
+#: aperisolve/app.py:680
+msgid ""
+"Submission uploaded from multiple IP addresses. Password removal is not "
+"allowed."
+msgstr ""
+"Envío subido desde varias direcciones IP. No se permite eliminar la "
+"contraseña."
+
+#: aperisolve/app.py:695
+msgid "Failed to remove password"
+msgstr "Error al eliminar la contraseña"
+
+#: aperisolve/i18n.py:71
+msgid "No results"
+msgstr "Sin resultados"
+
+#: aperisolve/i18n.py:72
+msgid "First upload:"
+msgstr "Primera subida:"
+
+#: aperisolve/i18n.py:73
+msgid "Last upload:"
+msgstr "Última subida:"
+
+#: aperisolve/i18n.py:74
+msgid "Name(s):"
+msgstr "Nombre(s):"
+
+#: aperisolve/i18n.py:75
+msgid "Size:"
+msgstr "Tamaño:"
+
+#: aperisolve/i18n.py:76
+msgid "Upload count:"
+msgstr "Número de subidas:"
+
+#: aperisolve/i18n.py:77
+msgid "Common password(s):"
+msgstr "Contraseña(s) comunes:"
+
+#: aperisolve/i18n.py:78
+msgid "Remove password"
+msgstr "Eliminar contraseña"
+
+#: aperisolve/i18n.py:79
+msgid "Remove Image"
+msgstr "Eliminar imagen"
+
+#: aperisolve/i18n.py:80
+#, python-brace-format
+msgid "Available in {s} seconds"
+msgstr "Disponible en {s} segundos"
+
+#: aperisolve/i18n.py:81
+msgid "Image successfully removed"
+msgstr "Imagen eliminada correctamente"
+
+#: aperisolve/i18n.py:82
+msgid "Network error occurred"
+msgstr "Error de red"
+
+#: aperisolve/i18n.py:83
+msgid "Error:"
+msgstr "Error:"
+
+#: aperisolve/i18n.py:84
+msgid "Download file"
+msgstr "Descargar archivo"
+
+#: aperisolve/i18n.py:85
+msgid "Superimposed"
+msgstr "Superpuesto"
+
+#: aperisolve/i18n.py:86
+msgid "Red"
+msgstr "Rojo"
+
+#: aperisolve/i18n.py:87
+msgid "Green"
+msgstr "Verde"
+
+#: aperisolve/i18n.py:88
+msgid "Blue"
+msgstr "Azul"
+
+#: aperisolve/i18n.py:89
+msgid "Alpha"
+msgstr "Alfa"
+
+#: aperisolve/i18n.py:90
+msgid "Spectrogram"
+msgstr "Espectrograma"
+
+#: aperisolve/i18n.py:91
+msgid "Waveform"
+msgstr "Forma de onda"
+
+#: aperisolve/i18n.py:92
+msgid "❌ Error during the analysis."
+msgstr "❌ Error durante el análisis."
+
+#: aperisolve/i18n.py:93
+msgid "Please select a file."
+msgstr "Por favor, selecciona un archivo."
+
+#: aperisolve/i18n.py:95
+msgid "❌ Invalid server response: missing submission_hash."
+msgstr "❌ Respuesta del servidor no válida: falta submission_hash."
+
+#: aperisolve/i18n.py:97
+msgid "❌ Invalid server response."
+msgstr "❌ Respuesta del servidor no válida."
+
+#: aperisolve/i18n.py:99
+msgid "❌ File too large. Please upload a smaller file."
+msgstr "❌ Archivo demasiado grande. Sube un archivo más pequeño."
+
+#: aperisolve/i18n.py:101
+msgid "Upload complete"
+msgstr "Subida completada"
+
+#: aperisolve/i18n.py:102
+msgid "❌ An error occurred during the transfer"
+msgstr "❌ Se produjo un error durante la transferencia"
+
+#: aperisolve/i18n.py:103
+msgid "Analyzing your file…"
+msgstr "Analizando tu archivo…"
+
+#: aperisolve/i18n.py:104
+msgid "Success"
+msgstr "Correcto"
+
+#: aperisolve/i18n.py:105
+msgid "No result"
+msgstr "Sin resultados"
+
+#: aperisolve/i18n.py:106
+msgid "Learn more"
+msgstr "Más información"
+
+#: aperisolve/i18n.py:107
+msgid "❌ HTTP error"
+msgstr "❌ Error HTTP"
+
+#: aperisolve/i18n.py:109
+msgid "❌ The analysis is taking too long. Please reload the page to check again."
+msgstr ""
+"❌ El análisis está tardando demasiado. Recargue la página para "
+"comprobarlo de nuevo."
+
+#: aperisolve/i18n.py:111
+msgid "Analyzed file"
+msgstr "Archivo analizado"
+
+#: aperisolve/templates/base.html:62 aperisolve/templates/footer.html:39
+#: aperisolve/templates/wiki.html:65 aperisolve/wiki.py:239
+msgid "Wiki"
+msgstr "Wiki"
+
+#: aperisolve/templates/base.html:63 aperisolve/templates/cheatsheet.html:42
+#: aperisolve/templates/footer.html:42 aperisolve/templates/map.html:16
+#: aperisolve/wiki.py:240
+msgid "Cheatsheet"
+msgstr "Cheatsheet"
+
+#: aperisolve/wiki.py:241
+msgid "Techniques"
+msgstr "Técnicas"
+
+#: aperisolve/wiki.py:242
+msgid "Tools"
+msgstr "Herramientas"
+
+#: aperisolve/templates/base.html:54
+msgid "Aperi'Solve Home"
+msgstr "Inicio de Aperi'Solve"
+
+#: aperisolve/templates/base.html:61
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+#: aperisolve/templates/base.html:78
+msgid "Image preview"
+msgstr "Vista previa de la imagen"
+
+#: aperisolve/templates/cheatsheet.html:41 aperisolve/templates/wiki.html:64
+msgid "Home"
+msgstr "Inicio"
+
+#: aperisolve/templates/cheatsheet.html:47 aperisolve/templates/wiki.html:71
+msgid "This page has not been translated yet; showing the English version."
+msgstr "Esta página aún no ha sido traducida; se muestra la versión en inglés."
+
+#: aperisolve/templates/cheatsheet.html:56
+#: aperisolve/templates/cheatsheet.html:57 aperisolve/templates/wiki.html:94
+#: aperisolve/templates/wiki.html:95
+msgid "On this page"
+msgstr "En esta página"
+
+#: aperisolve/templates/footer.html:17
+msgid "Language"
+msgstr "Idioma"
+
+#: aperisolve/templates/footer.html:36
+msgid "Sponsor"
+msgstr "Patrocinar"
+
+#: aperisolve/templates/index.html:2
+msgid "Aperi'Solve - Online Image Steganography Analyzer"
+msgstr "Aperi'Solve - Analizador de esteganografía de imágenes en línea"
+
+#: aperisolve/templates/index.html:3
+msgid ""
+"Free online steganography analysis: layer/bit-plane extraction plus "
+"zsteg, steghide, binwalk, exiftool, foremost, outguess and more on PNG, "
+"JPG, GIF, BMP, TIFF and WebP images."
+msgstr ""
+"Análisis de esteganografía en línea gratuito: extracción de capas y "
+"planos de bits, además de zsteg, steghide, binwalk, exiftool, foremost, "
+"outguess y más en imágenes PNG, JPG, GIF, BMP, TIFF y WebP."
+
+#: aperisolve/templates/index.html:28
+msgid "What is this?"
+msgstr "¿Qué es esto?"
+
+#: aperisolve/templates/index.html:30
+msgid ""
+"Aperi'Solve is an online platform which performs layer analysis on "
+"images.\n"
+"      The platform also uses zsteg, steghide, outguess, exiftool, "
+"binwalk, foremost and strings\n"
+"      for deeper steganography analysis. Supports: PNG, JPG, GIF, BMP, "
+"JPEG, JFIF, JPE, TIFF..."
+msgstr ""
+"Aperi'Solve es una plataforma en línea que realiza análisis por capas de "
+"imágenes. La plataforma también utiliza zsteg, steghide, outguess, "
+"exiftool, binwalk, foremost y strings para un análisis de esteganografía "
+"más profundo. Compatible con: PNG, JPG, GIF, BMP, JPEG, JFIF, JPE, "
+"TIFF..."
+
+#: aperisolve/templates/index.html:38
+msgid "File"
+msgstr "Archivo"
+
+#: aperisolve/templates/index.html:40
+msgid "📂 Drag and drop a file here or click to select"
+msgstr "📂 Arrastra y suelta un archivo aquí o haz clic para seleccionar"
+
+#: aperisolve/templates/index.html:45
+msgid "Choose a file"
+msgstr "Elegir un archivo"
+
+#: aperisolve/templates/index.html:52
+msgid "Password"
+msgstr "Contraseña"
+
+#: aperisolve/templates/index.html:52
+msgid "(optional)"
+msgstr "(opcional)"
+
+#: aperisolve/templates/index.html:53
+msgid "Enter password if required"
+msgstr "Introduce la contraseña si es necesaria"
+
+#: aperisolve/templates/index.html:60
+msgid "Deep analysis"
+msgstr "Análisis profundo"
+
+#: aperisolve/templates/index.html:60
+msgid "(slower, more thorough)"
+msgstr "(más lento, más exhaustivo)"
+
+#: aperisolve/templates/index.html:66
+msgid "Analyze File"
+msgstr "Analizar archivo"
+
+#: aperisolve/templates/map.html:2 aperisolve/templates/map.html:18
+msgid "Steganography decision tree"
+msgstr "Árbol de decisión de esteganografía"
+
+#: aperisolve/templates/map.html:3
+msgid ""
+"An interactive steganography decision tree: identify the file type, then "
+"work each branch top to bottom. Hover any step for the command; download "
+"as PNG or PDF."
+msgstr ""
+"Árbol de decisión interactivo de esteganografía: identifica el tipo de "
+"archivo y recorre cada rama. Pasa el cursor sobre un paso para ver el "
+"comando; descarga en PNG o PDF."
+
+#: aperisolve/templates/map.html:20
+msgid "Zoom"
+msgstr "Zoom"
+
+#: aperisolve/templates/map.html:21
+msgid "Zoom out"
+msgstr "Alejar"
+
+#: aperisolve/templates/map.html:22
+msgid "Fit"
+msgstr "Ajustar"
+
+#: aperisolve/templates/map.html:23
+msgid "Zoom in"
+msgstr "Acercar"
+
+#: aperisolve/templates/map.html:36
+msgid ""
+"Hover or tap a step for the command and details · drag to pan · scroll to"
+" zoom"
+msgstr ""
+"Pasa el cursor o toca un paso para ver el comando y los detalles · "
+"arrastra para desplazarte · usa la rueda para hacer zoom"
+
+#: aperisolve/templates/show.html:2 aperisolve/templates/show.html:8
+msgid "Browse Submissions"
+msgstr "Explorar envíos"
+
+#: aperisolve/templates/show.html:15
+msgid "Submission thumbnail"
+msgstr "Miniatura del envío"
+
+#: aperisolve/templates/show.html:47
+msgid "No submissions to browse yet."
+msgstr "Aún no hay envíos para explorar."
+
+#: aperisolve/templates/show.html:49
+msgid "Analyze an image"
+msgstr "Analizar una imagen"
+
+#: aperisolve/templates/wiki.html:40
+msgid "Wiki navigation"
+msgstr "Navegación del wiki"
+
+#: aperisolve/templates/wiki.html:43
+msgid "Search the wiki…"
+msgstr "Buscar en la wiki…"
+
+#: aperisolve/templates/wiki.html:44
+msgid "Search the wiki"
+msgstr "Buscar en la wiki"
+
+#: aperisolve/templates/wiki.html:78
+msgid "Page navigation"
+msgstr "Navegación de páginas"
+

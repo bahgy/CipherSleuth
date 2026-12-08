@@ -1,0 +1,11 @@
+.env
+.venv/
+.mypy_cache/
+.vscode/
+__pycache__/
+results/
+removed_images/
+*.egg-info/
+.pytest_cache/
+.coverage
+messages.pot

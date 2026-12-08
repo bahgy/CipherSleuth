@@ -1,0 +1,113 @@
+services:
+  web:
+    #image: ghcr.io/zeecka/aperisolve:latest
+    build: .
+    container_name: aperisolve-web
+    restart: always
+    command: ["flask", "--app", "aperisolve.app", "run", "--host=0.0.0.0", "--port=5000"]
+    ports:
+      - "${WEB_APP_PORT:-5000}:5000"
+    volumes:
+      - ./aperisolve:/app/aperisolve
+    depends_on:
+      postgres:
+        condition: service_healthy
+      initdb:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      worker:
+        condition: service_started
+    env_file:
+      - .env.example
+
+  worker:
+    #image: ghcr.io/zeecka/aperisolve:latest
+    build: .
+    container_name: aperisolve-worker
+    restart: always
+    command: rq worker default --url redis://redis:6379/0
+    volumes:
+      - ./aperisolve:/app/aperisolve
+    depends_on:
+      postgres:
+        condition: service_healthy
+      initdb:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env.example
+
+  cron:
+    #image: ghcr.io/zeecka/aperisolve:latest
+    build: .
+    container_name: aperisolve-cron
+    restart: always
+    command: rq cron aperisolve.cron --url redis://redis:6379/0
+    volumes:
+      - ./aperisolve:/app/aperisolve
+    depends_on:
+      postgres:
+        condition: service_healthy
+      initdb:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env.example
+
+  initdb:
+    build: .
+    container_name: aperisolve-initdb
+    command: python -m aperisolve.utils.init_db
+    volumes:
+      - ./aperisolve:/app/aperisolve
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    restart: "no"
+
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    env_file:
+      - .env.example
+
+  postgres:
+    # Same major + mount path as production (compose.yml). If you had an old
+    # postgres:14 dev volume, drop it once: docker volume rm aperisolve_pgdata
+    image: postgres:18
+    container_name: postgres
+    restart: always
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aperiuser -d aperisolve"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    env_file:
+      - .env.example
+
+  rqdashboard:
+    image: eoranged/rq-dashboard
+    container_name: rq-dashboard
+    restart: always
+    ports:
+      - "9181:9181"
+    depends_on:
+      - redis
+    env_file:
+      - .env.example
+
+volumes:
+  pgdata:

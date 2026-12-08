@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block body_content %}
+<section id="httperror" class="text-center py-5">
+  <h1 class="display-1 mb-4">{{ statuscode }}</h1>
+  <h2 class="h3 text-light-emphasis">{{ message }}</h2>
+</section>
+{% endblock %}
