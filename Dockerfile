@@ -68,6 +68,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     poppler-utils \
     graphicsmagick \
     graphicsmagick-imagemagick-compat \
+    redis-server \
+    postgresql \
+    postgresql-contrib \
     && gem install zsteg \
     && rm -rf /var/lib/apt/lists/*
 
@@ -104,4 +107,6 @@ RUN chmod +x /usr/local/bin/pdfid
 # Command to start. `exec` makes gunicorn PID 1 so it receives SIGTERM and
 # drains in-flight requests on `docker stop` instead of being SIGKILLed
 # (shell form is kept for the ${WEB_WORKERS} expansion).
-CMD exec gunicorn -w ${WEB_WORKERS:-8} -b 0.0.0.0:5000 --access-logfile - --error-logfile - --log-level info --capture-output aperisolve.utils.wsgi:application
+COPY start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh
+CMD ["/usr/local/bin/start.sh"]
