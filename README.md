@@ -14,14 +14,13 @@ Open `http://localhost:5000` in your browser and upload an image to run forensic
 
 The `examples/` folder provides sample files so anyone can test **CipherSleuth** right away:
 
-* `examples/test_hidden_lsb.png` — Compact PNG steganography sample designed for quick LSB (Least Significant Bit) inspection and testing hidden payload extraction.
-* `examples/test_big_stego.png` — Larger PNG steganography sample suited for testing hidden content, bit-plane views, and statistical/structural analysis on bigger images.
-* `examples/example1.png` — General PNG test image for verifying file upload, metadata inspection, and baseline forensic checks.
-* `examples/example2.jpg` — JPEG sample image for testing lossy-format inspection workflows, headers, and image analysis tools.
-* `examples/example3.png` — High-resolution PNG sample for testing deeper multi-channel and visual inspection.
-* `examples/screenshot.png` — Interface preview image showing CipherSleuth's layout and investigation workspace.
+* `examples/test_hidden_lsb.png` — Contains a hidden LSB text message starting with `Hello AperiSolve Test`. Ideal for quick LSB payload extraction tests.
+* `examples/test_big_stego.png` — Contains a longer hidden LSB payload starting with `AperiSolve CNN & RGB LSB steganography test payload: Checking long hidden ASCII`. Ideal for testing longer hidden text and multi-bit/channel inspection.
+* `examples/example1.png` — Standard PNG sample with no clear hidden text payload; useful for baseline visual and channel checks.
+* `examples/example2.jpg` — JPEG sample containing Adobe XMP metadata (`http://ns.adobe.com/xap/1.0/`); useful for metadata and JPEG analysis testing.
+* `examples/example3.png` — Large (`~1.62 MB`) file that does not parse as a standard PNG image in Pillow; useful for testing anomaly handling, file structure inspection, and edge cases.
 
 ### How to Test
 1. Start the application and open `http://localhost:5000`.
-2. Upload one of the sample files from `examples/` (start with `examples/test_hidden_lsb.png` or `examples/test_big_stego.png`).
-3. Check the extracted data, channels, metadata, and analysis tabs in the UI.
+2. Upload `examples/test_hidden_lsb.png` or `examples/test_big_stego.png` to verify hidden LSB text extraction.
+3. Try `examples/example2.jpg` for metadata inspection and `examples/example3.png` for edge-case/structure analysis.
