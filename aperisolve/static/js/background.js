@@ -1,187 +1,175 @@
-import * as THREE from "three";
+(function () {
+  var container = null;
+  var canvas = null;
+  var ctx = null;
+  var width = 0;
+  var height = 0;
+  var dpr = 1;
+  var glyphs = [];
+  var pulses = [];
+  var pointer = { x: -9999, y: -9999, active: false };
+  var animId = null;
+  var paused = false;
 
-let container;
-let camera, scene, renderer, mesh;
+  var symbols = [
+    "01", "10", "LSB", "BIT", "FFT", "CNN", "HEX", "SIG",
+    "0x", "11", "00", "KEY", "MAP", "RAY", "ARC", "Δ"
+  ];
 
-const instances = 5000;
-let lastTime = 0;
+  function resize() {
+    if (!container || !canvas || !ctx) return;
+    var rect = container.getBoundingClientRect();
+    width = Math.max(1, Math.floor(rect.width || window.innerWidth));
+    height = Math.max(1, Math.floor(rect.height || window.innerHeight));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-const moveQ = new THREE.Quaternion(0.5, 0.5, 0.5, 0.0).normalize();
-const tmpQ = new THREE.Quaternion();
-const tmpM = new THREE.Matrix4();
-const currentM = new THREE.Matrix4();
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    var count = Math.min(95, Math.max(36, Math.floor((width * height) / 22000)));
+    glyphs = [];
+    for (var i = 0; i < count; i++) {
+      var isYellow = (i % 3 === 0);
+      glyphs.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        size: 11 + Math.random() * 7,
+        alpha: 0.14 + Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.012 + Math.random() * 0.02,
+        glyph: symbols[i % symbols.length],
+        yellow: isYellow
+      });
+    }
 
-function isSoftwareRenderer() {
-  const canvas = document.createElement("canvas");
-  const gl =
-    canvas.getContext("webgl") ||
-    canvas.getContext("experimental-webgl");
-
-  if (!gl) return true;
-
-  const ext = gl.getExtension("WEBGL_debug_renderer_info");
-  if (!ext) return false;
-
-  const renderer = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
-  return /swiftshader|software/i.test(renderer);
-}
-
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  // Respect the user's motion preference: no animated background.
-} else if (isSoftwareRenderer()) {
-  console.warn("Software rendering detected — disabling Three.js");
-} else {
-  init();
-}
-
-function init() {
-  container = document.getElementById("three-bg");
-
-  camera = new THREE.PerspectiveCamera(
-    50,
-    window.innerWidth / window.innerHeight,
-    1,
-    1000
-  );
-
-  scene = new THREE.Scene();
-  // Get the computed background color of the body
-  const bodyBg = getComputedStyle(document.body).backgroundColor;
-  scene.background = new THREE.Color(bodyBg);
-
-  // geometry
-
-  const geometry = new THREE.InstancedBufferGeometry();
-
-  // per mesh data x,y,z,w,u,v,s,t for 4-element alignment
-  // only use x,y,z and u,v; but x, y, z, nx, ny, nz, u, v would be a good layout
-  const vertexBuffer = new THREE.InterleavedBuffer(
-    new Float32Array([
-      // Front
-      -1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, -1, -1, 1, 0, 0, 1, 0, 0,
-      1, -1, 1, 0, 1, 1, 0, 0,
-      // Back
-      1, 1, -1, 0, 1, 0, 0, 0, -1, 1, -1, 0, 0, 0, 0, 0, 1, -1, -1, 0, 1, 1, 0,
-      0, -1, -1, -1, 0, 0, 1, 0, 0,
-      // Left
-      -1, 1, -1, 0, 1, 1, 0, 0, -1, 1, 1, 0, 1, 0, 0, 0, -1, -1, -1, 0, 0, 1, 0,
-      0, -1, -1, 1, 0, 0, 0, 0, 0,
-      // Right
-      1, 1, 1, 0, 1, 0, 0, 0, 1, 1, -1, 0, 1, 1, 0, 0, 1, -1, 1, 0, 0, 0, 0, 0,
-      1, -1, -1, 0, 0, 1, 0, 0,
-      // Top
-      -1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, -1, 1, -1, 0, 0, 1, 0, 0,
-      1, 1, -1, 0, 1, 1, 0, 0,
-      // Bottom
-      1, -1, 1, 0, 1, 0, 0, 0, -1, -1, 1, 0, 0, 0, 0, 0, 1, -1, -1, 0, 1, 1, 0,
-      0, -1, -1, -1, 0, 0, 1, 0, 0,
-    ]),
-    8
-  );
-
-  // Use vertexBuffer, starting at offset 0, 3 items in position attribute
-  const positions = new THREE.InterleavedBufferAttribute(vertexBuffer, 3, 0);
-  geometry.setAttribute("position", positions);
-  // Use vertexBuffer, starting at offset 4, 2 items in uv attribute
-  const uvs = new THREE.InterleavedBufferAttribute(vertexBuffer, 2, 4);
-  geometry.setAttribute("uv", uvs);
-
-  const indices = new Uint16Array([
-    0, 2, 1, 2, 3, 1, 4, 6, 5, 6, 7, 5, 8, 10, 9, 10, 11, 9, 12, 14, 13, 14, 15,
-    13, 16, 17, 18, 18, 17, 19, 20, 21, 22, 22, 21, 23,
-  ]);
-
-  geometry.setIndex(new THREE.BufferAttribute(indices, 1));
-
-  // material
-
-  const material = new THREE.MeshBasicMaterial();
-  // Absolute path: a relative one resolves against the document URL and
-  // 404s on language-prefixed pages (/fr/, /es/, ...).
-  material.map = new THREE.TextureLoader().load("/static/img/octo2.png");
-  material.map.colorSpace = THREE.SRGBColorSpace;
-  material.map.flipY = false;
-  material.transparent = true;
-  material.opacity = 0.3;
-
-  // per instance data
-
-  const matrix = new THREE.Matrix4();
-  const offset = new THREE.Vector3();
-  const orientation = new THREE.Quaternion();
-  const scale = new THREE.Vector3(1, 1, 1);
-  let x, y, z, w;
-
-  mesh = new THREE.InstancedMesh(geometry, material, instances);
-
-  for (let i = 0; i < instances; i++) {
-    // offsets
-
-    x = Math.random() * 100 - 50;
-    y = Math.random() * 100 - 50;
-    z = Math.random() * 100 - 50;
-
-    offset.set(x, y, z).normalize();
-    offset.multiplyScalar(5); // move out at least 5 units from center in current direction
-    offset.set(x + offset.x, y + offset.y, z + offset.z);
-
-    // orientations
-
-    x = Math.random() * 2 - 1;
-    y = Math.random() * 2 - 1;
-    z = Math.random() * 2 - 1;
-    w = Math.random() * 2 - 1;
-
-    orientation.set(x, y, z, w).normalize();
-
-    matrix.compose(offset, orientation, scale);
-
-    mesh.setMatrixAt(i, matrix);
+    pulses = [];
+    for (var j = 0; j < 4; j++) {
+      pulses.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 20 + Math.random() * 80,
+        maxR: 160 + Math.random() * 140,
+        speed: 0.45 + Math.random() * 0.45,
+        yellow: j % 2 === 1
+      });
+    }
   }
 
-  // The instance cloud surrounds the camera; skip culling instead of
-  // recomputing the bounding sphere every frame.
-  mesh.frustumCulled = false;
+  function step() {
+    if (paused) {
+      animId = requestAnimationFrame(step);
+      return;
+    }
 
-  scene.add(mesh);
+    ctx.clearRect(0, 0, width, height);
 
-  renderer = new THREE.WebGLRenderer();
-  renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setAnimationLoop(animate);
-  container.appendChild(renderer.domElement);
+    for (var p = 0; p < pulses.length; p++) {
+      var ring = pulses[p];
+      ring.r += ring.speed;
+      if (ring.r > ring.maxR) {
+        ring.r = 14;
+        ring.x = Math.random() * width;
+        ring.y = Math.random() * height;
+      }
+      var fade = (1 - ring.r / ring.maxR) * 0.16;
+      ctx.beginPath();
+      ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+      ctx.strokeStyle = ring.yellow
+        ? "rgba(250, 204, 21, " + fade.toFixed(3) + ")"
+        : "rgba(159, 239, 0, " + fade.toFixed(3) + ")";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
 
-  window.addEventListener("resize", onWindowResize);
-}
+    for (var i = 0; i < glyphs.length; i++) {
+      var g = glyphs[i];
+      g.x += g.vx;
+      g.y += g.vy;
+      g.phase += g.speed;
 
-function onWindowResize() {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+      if (g.x < -40) g.x = width + 40;
+      if (g.x > width + 40) g.x = -40;
+      if (g.y < -40) g.y = height + 40;
+      if (g.y > height + 40) g.y = -40;
 
-  renderer.setSize(window.innerWidth, window.innerHeight);
-}
+      if (pointer.active) {
+        var dx = g.x - pointer.x;
+        var dy = g.y - pointer.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < 130) {
+          g.x += (dx / dist) * 0.6;
+          g.y += (dy / dist) * 0.6;
+        }
+      }
 
-//
+      for (var k = i + 1; k < glyphs.length; k++) {
+        var o = glyphs[k];
+        var lx = g.x - o.x;
+        var ly = g.y - o.y;
+        var ldist = Math.hypot(lx, ly);
+        if (ldist < 105) {
+          var lalpha = (1 - ldist / 105) * 0.11;
+          ctx.beginPath();
+          ctx.moveTo(g.x, g.y);
+          ctx.lineTo(o.x, o.y);
+          ctx.strokeStyle = (g.yellow || o.yellow)
+            ? "rgba(250, 204, 21, " + lalpha.toFixed(3) + ")"
+            : "rgba(159, 239, 0, " + lalpha.toFixed(3) + ")";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
 
-function animate() {
-  const time = performance.now();
+      var twinkle = 0.75 + 0.25 * Math.sin(g.phase);
+      var a = Math.min(0.65, g.alpha * twinkle);
+      ctx.font = "600 " + Math.round(g.size) + "px monospace";
+      ctx.fillStyle = g.yellow
+        ? "rgba(250, 204, 21, " + a.toFixed(3) + ")"
+        : "rgba(159, 239, 0, " + a.toFixed(3) + ")";
+      ctx.fillText(g.glyph, g.x, g.y);
+    }
 
-  mesh.rotation.y = time * 0.00005;
-
-  const delta = (time - lastTime) / 5000;
-  tmpQ.set(moveQ.x * delta, moveQ.y * delta, moveQ.z * delta, 1).normalize();
-  tmpM.makeRotationFromQuaternion(tmpQ);
-
-  for (let i = 0, il = instances; i < il; i++) {
-    mesh.getMatrixAt(i, currentM);
-    currentM.multiply(tmpM);
-    mesh.setMatrixAt(i, currentM);
+    animId = requestAnimationFrame(step);
   }
 
-  mesh.instanceMatrix.needsUpdate = true;
+  function init() {
+    container = document.getElementById("three-bg");
+    if (!container) return;
 
-  lastTime = time;
+    container.innerHTML = "";
+    canvas = document.createElement("canvas");
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.display = "block";
+    canvas.style.pointerEvents = "none";
+    container.appendChild(canvas);
+    ctx = canvas.getContext("2d");
 
-  renderer.render(scene, camera);
-}
+    resize();
+    step();
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", function (e) {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    }, { passive: true });
+    window.addEventListener("pointerleave", function () {
+      pointer.active = false;
+    });
+    document.addEventListener("visibilitychange", function () {
+      paused = document.hidden;
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

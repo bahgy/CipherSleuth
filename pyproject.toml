@@ -50,6 +50,7 @@ build-backend = "setuptools.build_meta"
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 # Only package the application; other top-level dirs (docker/, tests/) must
 # not confuse setuptools' flat-layout auto-discovery.

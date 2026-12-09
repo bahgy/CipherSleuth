@@ -9,3 +9,7 @@ removed_images/
 .pytest_cache/
 .coverage
 messages.pot
+
+# Local development settings
+.claude/
+.github/

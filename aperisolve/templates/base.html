@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="{% block meta_description %}Aperi'Solve - Online steganography analysis platform for images{% endblock %}">
-  <title>{% block title %}Aperi'Solve - Steganography Analysis{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}CipherSleuth - Online steganography analysis platform for images{% endblock %}">
+  <title>{% block title %}CipherSleuth{% endblock %}</title>
   {% block meta %}{% endblock %}
   {% if alternates %}
   {% for code, href in alternates %}
   <link rel="alternate" hreflang="{{ code }}" href="{{ base_url }}{{ href }}">
   {% endfor %}
   {% endif %}
-  <meta property="og:site_name" content="Aperi'Solve">
+  <meta property="og:site_name" content="CipherSleuth">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ base_url }}{{ request.path }}">
   <meta property="og:title" content="{{ self.title() }}">
@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="{{ self.title() }}">
   <meta name="twitter:description" content="{{ self.meta_description() }}">
   <meta name="twitter:image" content="{{ base_url }}/static/img/og-image.png">
-  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='27' cy='27' r='16' fill='none' stroke='%239fef00' stroke-width='6'/%3E%3Cline x1='39' y1='39' x2='55' y2='55' stroke='%239fef00' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -51,20 +51,24 @@
     <div class="container mt-5">
       {% block site_header %}
       <header class="site-header mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        {# aria-label kept: it contains the visible "Aperi'Solve" in every
+        {# aria-label kept: it contains the visible "CipherSleuth" in every
            language, so it adds context without breaking WCAG 2.5.3. #}
-        <a class="title-link d-inline-flex align-items-center text-decoration-none" href="/" aria-label="{{ _("Aperi'Solve Home") }}">
-          <img src="/static/img/logo.svg" alt="Aperi'Solve logo" class="logo-img me-3" width="80" height="80">
-          <div class="d-flex flex-column">
-            <span class="title-text">Aperi'Solve</span>
-            <span class="title-version">v.{{ config["PROJECT_VERSION"] }}</span>
-          </div>
-        </a>
+        <div class="d-flex align-items-center justify-content-between w-100 gap-3">
+          <a class="title-link d-inline-flex align-items-center text-decoration-none gap-3" href="/" aria-label="CipherSleuth Home">
+            <img src="/static/img/logo.svg?v=2" alt="CipherSleuth logo" class="logo-img" width="76" height="76">
+            <div class="d-flex flex-column">
+              <span class="title-text">CipherSleuth</span>
+              <span class="title-version">Forensic Investigation &bull; v.{{ config["PROJECT_VERSION"] }}</span>
+            </div>
+          </a>
+          
+        </div>
         <nav class="header-nav" aria-label="{{ _("Main navigation") }}">
           <a class="footer-link me-3" href="{{ lang_prefix }}/wiki/"><i class="fa-solid fa-book-open me-1"></i>{{ _("Wiki") }}</a>
           <a class="footer-link" href="{{ lang_prefix }}/cheatsheet"><i class="fa-regular fa-circle-question me-1"></i>{{ _("Cheatsheet") }}</a>
         </nav>
-      </header>
+        <img src="/static/img/majmaah-logo.jpeg" alt="College logo" class="college-logo college-header-badge" width="76" height="76">
+</header>
       {% endblock %}
       {% block body_content %} {% endblock %}
     </div>

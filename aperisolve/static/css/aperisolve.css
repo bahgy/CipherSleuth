@@ -2057,3 +2057,286 @@ footer::before {
     color: var(--theme-green);
     font-weight: 500;
 }
+/* =========================================
+   NEW BRAND IDENTITY - DEEP GREEN
+   CNN Steganalysis
+   ========================================= */
+
+:root {
+    --theme-dark-blue: #172B20;
+    --theme-dark-blue-hover: #203B2B;
+
+    --theme-green: #B69A55;
+    --theme-green-shadow: #B69A5555;
+    --theme-green-shadow2: #B69A55AA;
+
+    --surface-1: #F4F3ED;
+    --surface-2: #E9E8DE;
+
+    --green-line: rgba(182, 154, 85, 0.35);
+    --green-line-soft: rgba(182, 154, 85, 0.20);
+    --green-tint: rgba(182, 154, 85, 0.10);
+    --green-glow: rgba(182, 154, 85, 0.25);
+
+    --border-neutral: rgba(23, 43, 32, 0.14);
+
+    --text: #26372B;
+    --text-dim: #687568;
+
+    --shadow-card: 0 4px 20px rgba(23, 43, 32, 0.08);
+    --shadow-pop: 0 8px 28px rgba(23, 43, 32, 0.15);
+
+    --font-base: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Main background */
+body {
+    background-color: #172B20;
+    color: #F4F3ED;
+    font-family: var(--font-base);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+strong, .highlight {
+    color: #B69A55;
+    text-shadow: none;
+}
+
+/* Header */
+.site-header {
+    border-bottom: 1px solid rgba(182, 154, 85, 0.3);
+}
+
+.title-text {
+    color: #F4F3ED;
+    text-shadow: none;
+    font-family: var(--font-base);
+}
+
+/* Cards */
+.card, .card-hack, .border {
+    background-color: #F4F3ED;
+    background-image: none;
+    color: #26372B;
+    border: 1px solid rgba(182, 154, 85, 0.3) !important;
+    box-shadow: var(--shadow-card);
+}
+
+/* Main question */
+.question {
+    color: #38512D;
+}
+
+/* Drop zone */
+.drop-zone {
+    background-color: #E9E8DE;
+    color: #38512D;
+    border-color: #B69A55 !important;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    background-color: #E2E5D9;
+    border-color: #38512D !important;
+    box-shadow: 0 0 0 3px rgba(56, 81, 45, 0.1);
+}
+
+/* Buttons */
+.btn, .btn-primary, .btn-hack, #browse-btn {
+    background-color: #38512D;
+    background-image: none;
+    color: #FFFFFF;
+    border: 1px solid #38512D;
+    box-shadow: none;
+}
+
+.btn:hover, .btn-primary:hover, .btn-hack:hover, #browse-btn:hover {
+    background-color: #172B20;
+    color: #B69A55;
+    border-color: #B69A55;
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+/* Links */
+a, .text-accent {
+    color: #B69A55;
+    text-shadow: none;
+}
+
+a:hover {
+    color: #D0B978;
+    text-shadow: none;
+}
+
+/* Form fields */
+.form-control,
+.form-select {
+    background-color: #FFFFFF;
+    color: #26372B;
+    border: 1px solid #D5D8CE;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #FFFFFF;
+    color: #26372B;
+    border-color: #B69A55;
+    box-shadow: 0 0 0 0.2rem rgba(182, 154, 85, 0.15);
+}
+
+/* Progress */
+.progress {
+    background-color: #DDE1D8;
+}
+
+.progress-bar {
+    background-color: #38512D !important;
+}
+
+/* Selection */
+::selection {
+    background: #B69A55;
+    color: #172B20;
+}
+
+/* Scrollbar */
+* {
+    scrollbar-color: #B69A55 #172B20;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B69A55;
+    background-clip: padding-box;
+}
+
+/* Responsive logo */
+.logo-img {
+    filter: none;
+}
+
+/* College logo */
+.college-logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    background-color: #ffffff;
+    border: 2px solid rgba(159, 239, 0, 0.7);
+    box-shadow: 0 0 0.85rem rgba(250, 204, 21, 0.25);
+    display: block;
+    flex-shrink: 0;
+}
+
+.table td:last-child,
+.table .text-muted,
+.table .text-secondary,
+table td {
+    color: #f8fafc !important;
+}
+
+.table td code,
+.table .font-monospace {
+    color: #fde047 !important;
+}
+
+@media (max-width: 768px) {
+    .college-logo {
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .college-logo {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}
+
+/* Detective logo */
+.logo-img {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .logo-img {
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-img {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}
+
+/* Header split alignment */
+header .container,
+header .container-fluid,
+.header-bar,
+.navbar > .container,
+.navbar > .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.college-logo {
+    margin-left: auto !important;
+}
+
+/* Header badge position */
+header {
+    position: relative;
+}
+
+.college-logo,
+.college-header-badge {
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-top: 0;
+}
+
+.college-header-badge {
+    position: absolute;
+    top: 14px;
+    right: 130px;
+    z-index: 20;
+}
+
+@media (max-width: 992px) {
+    .college-logo,
+    .college-header-badge {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+    .college-header-badge {
+        top: 14px;
+        right: 72px;
+    }
+}
+
+@media (max-width: 768px) {
+    .college-logo,
+    .college-header-badge {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .college-header-badge {
+        top: 12px;
+        right: 48px;
+    }
+}

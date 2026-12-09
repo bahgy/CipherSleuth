@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ _("Aperi'Solve - Online Image Steganography Analyzer") }}{% endblock %}
+{% block title %}{{ _("CipherSleuth - Online Image Steganography Analyzer") }}{% endblock %}
 {% block meta_description %}{{ _("Free online steganography analysis: layer/bit-plane extraction plus zsteg, steghide, binwalk, exiftool, foremost, outguess and more on PNG, JPG, GIF, BMP, TIFF and WebP images.") }}{% endblock %}
 {% block meta %}
 <link rel="canonical" href="{{ base_url }}{{ lang_prefix }}/">
@@ -7,7 +7,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Aperi'Solve",
+  "name": "CipherSleuth",
   "url": "{{ base_url }}{{ lang_prefix }}/",
   "inLanguage": "{{ current_lang }}",
   "applicationCategory": "SecurityApplication",
@@ -27,7 +27,7 @@
   <section class="mb-4">
     <h2 class="h4 mb-3 question">{{ _("What is this?") }}</h2>
     <p class="text-light-emphasis mb-0">
-      {{ _("Aperi'Solve is an online platform which performs layer analysis on images.
+      {{ _("CipherSleuth is an online platform which performs layer analysis on images.
       The platform also uses zsteg, steghide, outguess, exiftool, binwalk, foremost and strings
       for deeper steganography analysis. Supports: PNG, JPG, GIF, BMP, JPEG, JFIF, JPE, TIFF...") }}
     </p>
